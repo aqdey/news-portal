@@ -22,17 +22,15 @@ MAX_AGE_7D = 7 * 86400
 MAX_AGE_LATEST_48H = 48 * 3600
 
 FEEDS: list[dict[str, str]] = [
-    # Malaysia Viral & Social (embedded inside Malaysia Local tab)
-    {"category": "viral", "source": "Viral MY (BM)", "type": "rss", "url": "https://news.google.com/rss/search?q=Malaysia+viral+OR+tular+when:7d&hl=ms-MY&gl=MY&ceid=MY:ms"},
-    {"category": "viral", "source": "Viral MY (EN)", "type": "rss", "url": "https://news.google.com/rss/search?q=Malaysia+viral+OR+trending+when:7d&hl=en-MY&gl=MY&ceid=MY:en"},
-    {"category": "viral", "source": "Google Trends MY", "type": "rss", "url": "https://trends.google.com/trending/rss?geo=MY"},
-    {"category": "viral", "source": "SAYS", "type": "rss", "url": "https://news.google.com/rss/search?q=site:says.com+when:7d&hl=en-MY&gl=MY&ceid=MY:en"},
-    {"category": "viral", "source": "World of Buzz", "type": "rss", "url": "https://worldofbuzz.com/feed/"},
-
-    # Malaysia Local News (EN + BM)
+    # Malaysia Local News (EN + BM, including Viral & Social)
     {"category": "local", "source": "Lowyat.net", "type": "rss", "url": "https://www.lowyat.net/feed/"},
     {"category": "local", "source": "SoyaCincau", "type": "rss", "url": "https://soyacincau.com/feed/"},
     {"category": "local", "source": "SoyaCincau BM", "type": "rss", "url": "https://bm.soyacincau.com/feed/"},
+    {"category": "local", "source": "WeirdKaya", "type": "rss", "url": "https://weirdkaya.com/feed/"},
+    {"category": "local", "source": "Lobak Merah", "type": "rss", "url": "https://lobakmerah.com/feed/"},
+    {"category": "local", "source": "Siakap Keli", "type": "rss", "url": "https://siakapkeli.my/feed/"},
+    {"category": "local", "source": "Oh! Media", "type": "rss", "url": "https://ohmedia.my/feed/"},
+    {"category": "local", "source": "The Rakyat Post", "type": "rss", "url": "https://www.therakyatpost.com/feed/"},
     {"category": "local", "source": "SAYS", "type": "rss", "url": "https://news.google.com/rss/search?q=site:says.com+when:7d&hl=en-MY&gl=MY&ceid=MY:en"},
     {"category": "local", "source": "World of Buzz", "type": "rss", "url": "https://worldofbuzz.com/feed/"},
     {"category": "local", "source": "Paul Tan", "type": "rss", "url": "https://paultan.org/feed/"},
@@ -44,6 +42,9 @@ FEEDS: list[dict[str, str]] = [
     {"category": "local", "source": "Astro Awani", "type": "rss", "url": "https://www.astroawani.com/rss/latest/public"},
     {"category": "local", "source": "Google News MY (EN)", "type": "rss", "url": "https://news.google.com/rss?hl=en-MY&gl=MY&ceid=MY:en"},
     {"category": "local", "source": "Google News MY (BM)", "type": "rss", "url": "https://news.google.com/rss?hl=ms-MY&gl=MY&ceid=MY:ms"},
+    {"category": "local", "source": "Viral MY (BM)", "type": "rss", "url": "https://news.google.com/rss/search?q=Malaysia+viral+OR+tular+when:7d&hl=ms-MY&gl=MY&ceid=MY:ms"},
+    {"category": "local", "source": "Viral MY (EN)", "type": "rss", "url": "https://news.google.com/rss/search?q=Malaysia+viral+OR+trending+when:7d&hl=en-MY&gl=MY&ceid=MY:en"},
+    {"category": "local", "source": "Google Trends MY", "type": "rss", "url": "https://trends.google.com/trending/rss?geo=MY"},
 
     # Global & Asia News
     {"category": "global", "source": "CNA Asia", "type": "rss", "url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6511"},
@@ -97,7 +98,8 @@ _MY_ALLOWED_SOURCES = (
     "astro awani", "bernama", "malaysiakini", "the edge", "borneo post", "kosmo",
     "says", "world of buzz", "soyacincau", "lowyat", "paul tan", "amanz", "technave",
     "cari", "the vibes", "focus malaysia", "malaysian reserve", "weirdkaya", "trp",
-    "rakyat post", "buletin tv3", "malaysiagazette", "malaysia gazette", "malaysianow",
+    "rakyat post", "therakyatpost", "lobak merah", "siakap keli", "oh! media", "ohmedia",
+    "buletin tv3", "malaysiagazette", "malaysia gazette", "malaysianow",
     "malaysia tribune", "getaran", "viral my", "the sun", "thesundaily", "malaysia",
 )
 _NON_MY_TREND_DOMAINS = (
@@ -368,7 +370,6 @@ def get_news(force_refresh: bool = False) -> dict[str, Any]:
 
         grouped: dict[str, list[dict[str, Any]]] = {
             "latest": [],
-            "viral": [],
             "local": [],
             "global": [],
             "cyber": [],
@@ -383,11 +384,11 @@ def get_news(force_refresh: bool = False) -> dict[str, Any]:
             seen.add(key)
             grouped.setdefault(cat, []).append(item)
 
-        for cat in ("viral", "local", "global", "cyber", "tech"):
+        for cat in ("local", "global", "cyber", "tech"):
             cat_items = grouped[cat]
             cat_items.sort(key=lambda x: x["published_ts"], reverse=True)
-            if cat in ("viral", "local"):
-                max_cap = 150 if cat == "local" else 30
+            if cat == "local":
+                max_cap = 180
                 buckets: dict[str, list[dict[str, Any]]] = {}
                 for it in cat_items:
                     key_src = "Trends" if it["source_type"] == "trend" else it["source"]
@@ -411,12 +412,11 @@ def get_news(force_refresh: bool = False) -> dict[str, Any]:
         seen_latest: set[str] = set()
         tab_labels = {
             "local": "Malaysia Local",
-            "viral": "Malaysia Local",
             "global": "Global",
             "cyber": "Cybersecurity",
             "tech": "Technology",
         }
-        for src_cat in ("local", "global", "cyber", "tech", "viral"):
+        for src_cat in ("local", "global", "cyber", "tech"):
             for it in grouped[src_cat]:
                 if (now_ts - it["published_ts"]) <= MAX_AGE_LATEST_48H:
                     tkey = it["title"].lower()[:70]

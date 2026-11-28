@@ -5,7 +5,7 @@ const TAB_META = {
   },
   local: {
     label: "🇲🇾 Malaysia Local News",
-    desc: "Lowyat.net, SoyaCincau, SAYS, World of Buzz, Paul Tan, Amanz, TechNave, CARI & local dailies (Last 7 days)",
+    desc: "WeirdKaya, Lobak Merah, Siakap Keli, Oh! Media, The Rakyat Post, Lowyat.net, SoyaCincau, SAYS, World of Buzz, Paul Tan, Amanz, TechNave, CARI & local dailies (Last 7 days)",
   },
   global: {
     label: "🌏 Global & Asia News",
@@ -109,36 +109,6 @@ function renderStandardCards(items) {
   }).join("");
 }
 
-function renderViralMiniBlock(viralItems) {
-  if (!viralItems.length) return "";
-  const cards = viralItems.slice(0, 12).map((it) => {
-    const isRead = state.readUrls.has(it.url) ? "is-read" : "";
-    const m = it.metrics || {};
-    const sub = m.traffic ? `🔥 ${m.traffic}` : it.summary || "";
-    return `
-      <a class="viral-mini-card ${isRead}" href="${escapeHtml(it.url)}" target="_blank" rel="noopener noreferrer" data-url="${escapeHtml(it.url)}">
-        <div class="viral-mini-top">
-          <span class="source-badge ${badgeClass(it)}">${escapeHtml(it.source)}</span>
-          <span class="time-ago">${escapeHtml(it.time_ago)}</span>
-        </div>
-        <h3 class="viral-mini-title">${escapeHtml(it.title)}</h3>
-        ${sub ? `<div class="viral-mini-meta">${escapeHtml(sub)}</div>` : ""}
-      </a>`;
-  }).join("");
-
-  return `
-    <section class="section-block viral-spotlight">
-      <div class="section-header">
-        <div>
-          <h2 class="section-title">🔥 MY Viral &amp; Social Media</h2>
-          <div class="subtitle">Compact Malaysian viral stories &amp; Google Trends MY</div>
-        </div>
-        <span class="section-count">${viralItems.length} viral</span>
-      </div>
-      <div class="viral-compact-grid">${cards}</div>
-    </section>`;
-}
-
 function renderActiveTab() {
   if (!state.data) return;
   const sections = state.data.sections || {};
@@ -147,13 +117,7 @@ function renderActiveTab() {
   const meta = TAB_META[cat];
   const items = filterItems(sections[cat] || [], q);
 
-  let html = "";
-  if (cat === "local") {
-    const viralItems = filterItems(sections.viral || [], q);
-    html += renderViralMiniBlock(viralItems);
-  }
-
-  html += `
+  const html = `
     <section class="section-block" id="sec-${cat}">
       <div class="section-header">
         <div>
@@ -169,7 +133,7 @@ function renderActiveTab() {
   els.loading.hidden = true;
   els.root.hidden = false;
 
-  els.root.querySelectorAll(".news-card, .viral-mini-card").forEach((card) => {
+  els.root.querySelectorAll(".news-card").forEach((card) => {
     card.addEventListener("click", () => markRead(card.dataset.url, card));
   });
 }
