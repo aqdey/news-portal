@@ -39,6 +39,7 @@ const state = {
   data: null,
   activeCat: getInitialTab(),
   query: "",
+  showAll: false,
   readUrls: new Set(JSON.parse(localStorage.getItem("news_read") || "[]")),
 };
 
@@ -130,7 +131,10 @@ function renderActiveTab() {
   const q = state.query.trim().toLowerCase();
   const cat = state.activeCat;
   const meta = TAB_META[cat];
-  const items = filterItems(sections[cat] || [], q);
+  const allItems = filterItems(sections[cat] || [], q);
+  const limit = q || state.showAll ? allItems.length : 45;
+  const items = allItems.slice(0, limit);
+  const hasMore = allItems.length > items.length;
 
   const html = `
     <section class="section-block" id="sec-${cat}">
@@ -139,14 +143,23 @@ function renderActiveTab() {
           <h2 class="section-title">${meta.label}</h2>
           <div class="subtitle">${meta.desc}</div>
         </div>
-        <span class="section-count">${items.length} stories</span>
+        <span class="section-count">${allItems.length} stories</span>
       </div>
       <div class="cards-grid">${renderStandardCards(items)}</div>
+      ${hasMore ? `<div style="text-align:center;margin-top:16px;"><button id="showMoreBtn" class="btn">Show all ${allItems.length} stories</button></div>` : ""}
     </section>`;
 
   els.root.innerHTML = html;
   els.loading.hidden = true;
   els.root.hidden = false;
+
+  const moreBtn = document.getElementById("showMoreBtn");
+  if (moreBtn) {
+    moreBtn.addEventListener("click", () => {
+      state.showAll = true;
+      renderActiveTab();
+    });
+  }
 
   els.root.querySelectorAll(".news-card").forEach((card) => {
     card.addEventListener("click", () => markRead(card.dataset.url, card));
@@ -184,6 +197,7 @@ els.catNav.addEventListener("click", (e) => {
   const cat = btn.dataset.cat;
   if (!TAB_META[cat]) return;
   state.activeCat = cat;
+  state.showAll = false;
   localStorage.setItem("news_active_tab", cat);
   if (window.location.hash !== `#${cat}`) {
     history.replaceState(null, "", `#${cat}`);
@@ -195,6 +209,7 @@ window.addEventListener("hashchange", () => {
   const cat = window.location.hash.replace("#", "").trim();
   if (TAB_META[cat] && cat !== state.activeCat) {
     state.activeCat = cat;
+  state.showAll = false;
     localStorage.setItem("news_active_tab", cat);
     setActiveTabButton(cat);
     renderActiveTab();
