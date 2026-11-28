@@ -70,17 +70,48 @@ FEEDS: list[dict[str, str]] = [
 _TAG_RE = re.compile(r"<[^>]+>")
 _WS_RE = re.compile(r"\s+")
 _NON_EN_MS_RE = re.compile(r"[¿¡ñáéíóúüçãõàèìòùâêîôûäöß]|[^\x00-\x7F\u2000-\u206F\u2100-\u27BF\U0001F300-\U0001FAFF]")
-_BLOCKED_SOURCES = (
-    "flashscore", "sofascore", "livescore", "cricbuzz", "espncricinfo",
-    "times of india", "hindustan times", "ndtv", "indian express",
-    "beritasatu", "kompas", "detik", "tribun", "cnn indonesia",
-    "liputan6", "suara.com", "bola.net", "antaranews",
+_SPORTS_RE = re.compile(
+    r"\b(?:vs\.?|versus|premier league|champions league|saudi pro league|la liga|serie a|bundesliga|"
+    r"liga super|europa league|fa cup|carabao cup|world cup|fifa|uefa|afc|bwf|badminton|football|soccer|"
+    r"cricket|ipl|ilt20|t20|odi|nba|nfl|nhl|mlb|ufc|mma|f1|formula 1|grand prix|motogp|tennis|wimbledon|"
+    r"olympics|paralympics|harimau malaya|selangor fc|terengganu fc|jdt|johor darul|bola sepak|"
+    r"matchday|playoffs?|semifinal|quarterfinal|goalkeeper|striker|hat-trick)\b",
+    re.IGNORECASE,
+)
+_SPORTS_SOURCES = (
+    "flashscore", "sofascore", "livescore", "cricbuzz", "espncricinfo", "espn",
+    "cricketworld", "goal.com", "skysports", "beinsports", "stadium astro", "reuters connect",
+)
+_MY_ALLOWED_SOURCES = (
+    "malay mail", "free malaysia today", "fmt", "the star", "nst", "new straits times",
+    "berita harian", "bharian", "harian metro", "hmetro", "sinar harian", "utusan",
+    "astro awani", "bernama", "malaysiakini", "the edge", "borneo post", "kosmo",
+    "says", "world of buzz", "soyacincau", "lowyat", "paul tan", "amanz", "technave",
+    "cari", "the vibes", "focus malaysia", "malaysian reserve", "weirdkaya", "trp",
+    "rakyat post", "buletin tv3", "malaysiagazette", "malaysia gazette", "malaysianow",
+    "malaysia tribune", "getaran", "viral my", "the sun", "thesundaily", "malaysia",
 )
 _NON_MY_TREND_DOMAINS = (
     "beritasatu.com", "kompas.com", "detik.com", "tribunnews.com",
     "cnnindonesia.com", "liputan6.com", "suara.com", "bola.net", "antaranews.com",
-    "flashscore.com", "sofascore.com", "livescore.com",
+    "flashscore.com", "sofascore.com", "livescore.com", "cricketworld.com",
 )
+
+
+def _is_sports(title: str, desc: str, source: str) -> bool:
+    src_l = source.lower()
+    if any(s in src_l for s in _SPORTS_SOURCES):
+        return True
+    text = f"{title} {desc}"
+    return bool(_SPORTS_RE.search(text))
+
+
+def _is_malaysian_source(source: str, link: str) -> bool:
+    src_l = source.lower()
+    link_l = link.lower()
+    if any(s in src_l for s in _MY_ALLOWED_SOURCES):
+        return True
+    return ".my/" in link_l or link_l.endswith(".my")
 
 _cache_lock = threading.Lock()
 _cache: dict[str, tuple[float, dict[str, list[dict[str, Any]]]]] = {}
@@ -229,8 +260,15 @@ def _parse_rss(content: bytes, category: str, source: str, limit: int = 16) -> l
 
             if not title or not link:
                 continue
-            src_lower = item_source.lower()
-            if any(bad in src_lower for bad in _BLOCKED_SOURCES) or any(dom in link.lower() for dom in _NON_MY_TREND_DOMAINS):
+            if _is_sports(title, desc, source):
+                continue
+            if category in ("local", "viral") and not _is_malaysian_source(source, link):
+                continue
+            if _is_sports(title, desc, item_source):
+                continue
+            if any(dom in link.lower() for dom in _NON_MY_TREND_DOMAINS):
+                continue
+            if category in ("local", "viral") and not _is_malaysian_source(item_source, link):
                 continue
             metrics = {"traffic": f"{traffic} searches"} if traffic else {}
             items.append({
@@ -266,8 +304,15 @@ def _parse_rss(content: bytes, category: str, source: str, limit: int = 16) -> l
                 continue
             if not title or not link:
                 continue
-            src_lower = item_source.lower()
-            if any(bad in src_lower for bad in _BLOCKED_SOURCES) or any(dom in link.lower() for dom in _NON_MY_TREND_DOMAINS):
+            if _is_sports(title, desc, source):
+                continue
+            if category in ("local", "viral") and not _is_malaysian_source(source, link):
+                continue
+            if _is_sports(title, desc, item_source):
+                continue
+            if any(dom in link.lower() for dom in _NON_MY_TREND_DOMAINS):
+                continue
+            if category in ("local", "viral") and not _is_malaysian_source(item_source, link):
                 continue
             items.append({
                 "title": title,
