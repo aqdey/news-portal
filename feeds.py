@@ -14,7 +14,7 @@ from typing import Any
 
 import httpx
 
-USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) DailyNews/2.0"
+USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
 CACHE_TTL_SECONDS = 60  # Refresh every 60s
 FETCH_TIMEOUT_SECONDS = 7.0
 GMT8 = timezone(timedelta(hours=8))
@@ -203,8 +203,8 @@ def _extract_rss_image(elem: ET.Element) -> str:
     return ""
 
 
-def _parse_rss(content: bytes, category: str, source: str, limit: int = 16) -> list[dict[str, Any]]:
-    root = ET.fromstring(content)
+def _parse_rss(content: bytes, category: str, source: str, limit: int = 25) -> list[dict[str, Any]]:
+    root = ET.fromstring(content.lstrip(b"\xef\xbb\xbf \t\r\n"))
     items: list[dict[str, Any]] = []
     root_name = _local_name(root.tag)
     now_ts = datetime.now(GMT8).timestamp()
@@ -386,7 +386,7 @@ def get_news(force_refresh: bool = False) -> dict[str, Any]:
             cat_items = grouped[cat]
             cat_items.sort(key=lambda x: x["published_ts"], reverse=True)
             if cat in ("viral", "local"):
-                max_cap = 36 if cat == "local" else 18
+                max_cap = 150 if cat == "local" else 30
                 buckets: dict[str, list[dict[str, Any]]] = {}
                 for it in cat_items:
                     key_src = "Trends" if it["source_type"] == "trend" else it["source"]
@@ -402,7 +402,7 @@ def get_news(force_refresh: bool = False) -> dict[str, Any]:
                             break
                 grouped[cat] = mixed
             else:
-                grouped[cat] = cat_items[:24]
+                grouped[cat] = cat_items[:100]
 
         # Latest tab: only items within last 48h across all related tabs
         now_ts = datetime.now(GMT8).timestamp()
@@ -425,7 +425,7 @@ def get_news(force_refresh: bool = False) -> dict[str, Any]:
                         copy_it["parent_tab"] = tab_labels[src_cat]
                         latest_pool.append(copy_it)
         latest_pool.sort(key=lambda x: x["published_ts"], reverse=True)
-        grouped["latest"] = latest_pool[:36]
+        grouped["latest"] = latest_pool[:150]
 
         with _cache_lock:
             _cache["MY"] = (time.time(), grouped)
