@@ -21,9 +21,23 @@ const TAB_META = {
   },
 };
 
+function getInitialTab() {
+  const fromHash = window.location.hash.replace("#", "").trim();
+  if (TAB_META[fromHash]) return fromHash;
+  const fromStorage = localStorage.getItem("news_active_tab");
+  if (TAB_META[fromStorage]) return fromStorage;
+  return "latest";
+}
+
+function setActiveTabButton(cat) {
+  els.catNav.querySelectorAll(".cat-pill").forEach((b) => {
+    b.classList.toggle("active", b.dataset.cat === cat);
+  });
+}
+
 const state = {
   data: null,
-  activeCat: "latest",
+  activeCat: getInitialTab(),
   query: "",
   readUrls: new Set(JSON.parse(localStorage.getItem("news_read") || "[]")),
 };
@@ -186,10 +200,24 @@ els.searchInput.addEventListener("input", (e) => {
 els.catNav.addEventListener("click", (e) => {
   const btn = e.target.closest(".cat-pill");
   if (!btn) return;
-  els.catNav.querySelectorAll(".cat-pill").forEach((b) => b.classList.remove("active"));
-  btn.classList.add("active");
-  state.activeCat = btn.dataset.cat;
+  const cat = btn.dataset.cat;
+  if (!TAB_META[cat]) return;
+  state.activeCat = cat;
+  localStorage.setItem("news_active_tab", cat);
+  if (window.location.hash !== `#${cat}`) {
+    history.replaceState(null, "", `#${cat}`);
+  }
+  setActiveTabButton(cat);
   renderActiveTab();
+});
+window.addEventListener("hashchange", () => {
+  const cat = window.location.hash.replace("#", "").trim();
+  if (TAB_META[cat] && cat !== state.activeCat) {
+    state.activeCat = cat;
+    localStorage.setItem("news_active_tab", cat);
+    setActiveTabButton(cat);
+    renderActiveTab();
+  }
 });
 els.clearReadBtn.addEventListener("click", () => {
   state.readUrls.clear();
@@ -197,5 +225,6 @@ els.clearReadBtn.addEventListener("click", () => {
   renderActiveTab();
 });
 
+setActiveTabButton(state.activeCat);
 loadNews(false);
 setInterval(() => loadNews(false), 60 * 1000);
