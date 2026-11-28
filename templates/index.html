@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily News — Latest, Malaysia Local, Global, Cybersecurity &amp; Technology</title>
+  <link rel="stylesheet" href="/static/style.css?v=3" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="live-dot" aria-hidden="true"></span>
+        <div>
+          <h1>DAILY NEWS</h1>
+          <p class="subtitle">🇲🇾 Malaysia (EN / BM) · Last 7 Days · GMT+8</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="search-wrap">
+          <input id="searchInput" type="search" placeholder="Search headlines, sources..." autocomplete="off" />
+        </div>
+        <span class="location-badge" title="Location fixed to Malaysia">🇲🇾 Malaysia</span>
+        <button id="refreshBtn" class="btn" title="Refresh all feeds now">↻ Refresh</button>
+      </div>
+    </div>
+
+    <nav class="cat-nav" id="catNav" aria-label="News categories">
+      <button class="cat-pill active" data-cat="latest">⚡ Latest</button>
+      <button class="cat-pill" data-cat="local">🇲🇾 Malaysia Local</button>
+      <button class="cat-pill" data-cat="global">🌏 Global</button>
+      <button class="cat-pill" data-cat="cyber">🛡️ Cybersecurity</button>
+      <button class="cat-pill" data-cat="tech">💻 Technology</button>
+      <span class="status-meta" id="statusMeta">Loading feeds…</span>
+    </nav>
+  </header>
+
+  <main class="container" id="mainContainer">
+    <div class="loading-state" id="loadingState">
+      <div class="spinner"></div>
+      <p>Loading latest news &amp; Malaysian feeds…</p>
+    </div>
+    <div id="sectionsRoot" class="sections-root" hidden></div>
+  </main>
+
+  <footer class="footer">
+    <span>Daily News · Malaysia (EN / BM) · Auto-updates every 60s · GMT+8</span>
+    <button id="clearReadBtn" class="link-btn">Clear read history</button>
+  </footer>
+
+  <script src="/static/app.js?v=4"></script>
+</body>
+</html>
