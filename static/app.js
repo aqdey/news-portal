@@ -48,9 +48,24 @@ const els = {
   statusMeta: document.getElementById("statusMeta"),
   searchInput: document.getElementById("searchInput"),
   refreshBtn: document.getElementById("refreshBtn"),
+  themeBtn: document.getElementById("themeBtn"),
   catNav: document.getElementById("catNav"),
   clearReadBtn: document.getElementById("clearReadBtn"),
 };
+
+function initTheme() {
+  const saved = localStorage.getItem("news_theme") || "light";
+  document.documentElement.setAttribute("data-theme", saved);
+  els.themeBtn.textContent = saved === "dark" ? "☀️" : "🌙";
+}
+
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute("data-theme") || "light";
+  const next = cur === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  localStorage.setItem("news_theme", next);
+  els.themeBtn.textContent = next === "dark" ? "☀️" : "🌙";
+}
 
 function markRead(url, cardEl) {
   state.readUrls.add(url);
@@ -156,6 +171,8 @@ async function loadNews(forceRefresh = false) {
   }
 }
 
+initTheme();
+els.themeBtn.addEventListener("click", toggleTheme);
 els.refreshBtn.addEventListener("click", () => loadNews(true));
 els.searchInput.addEventListener("input", (e) => {
   state.query = e.target.value;

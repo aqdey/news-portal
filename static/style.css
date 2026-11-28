@@ -7,7 +7,21 @@
   --muted: #52627a;
   --accent: #2563eb;
   --viral: #ea580c;
+  --topbar-bg: rgba(255, 255, 255, 0.94);
   --shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+}
+
+[data-theme="dark"] {
+  --bg: #0b0f17;
+  --surface: #121826;
+  --surface-2: #182032;
+  --border: #243047;
+  --text: #e6edf7;
+  --muted: #8b9bb4;
+  --accent: #3b82f6;
+  --viral: #f97316;
+  --topbar-bg: rgba(18, 24, 38, 0.94);
+  --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
 }
 
 * { box-sizing: border-box; }
@@ -28,7 +42,7 @@ body {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(255, 255, 255, 0.94);
+  background: var(--topbar-bg);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
@@ -422,10 +436,24 @@ body {
 .parent-tag {
   font-size: 0.7rem;
   font-weight: 600;
-  color: #475569;
-  background: #e2e8f0;
+  color: var(--muted);
+  background: var(--border);
   padding: 2px 7px;
   border-radius: 4px;
+}
+
+.btn-icon {
+  padding: 8px 10px;
+}
+
+[data-theme="dark"] .source-badge {
+  background: rgba(59, 130, 246, 0.2);
+  color: #93c5fd;
+}
+
+[data-theme="dark"] .source-badge.type-trend {
+  background: rgba(234, 179, 8, 0.2);
+  color: #fde047;
 }
 
 .empty-msg {
