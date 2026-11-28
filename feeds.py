@@ -54,8 +54,17 @@ FEEDS: list[dict[str, str]] = [
     # Cybersecurity
     {"category": "cyber", "source": "BleepingComputer", "type": "rss", "url": "https://www.bleepingcomputer.com/feed/"},
     {"category": "cyber", "source": "The Hacker News", "type": "rss", "url": "https://feeds.feedburner.com/TheHackersNews"},
-    {"category": "cyber", "source": "Krebs on Security", "type": "rss", "url": "https://krebsonsecurity.com/feed/"},
+    {"category": "cyber", "source": "SecurityWeek", "type": "rss", "url": "https://www.securityweek.com/feed/"},
+    {"category": "cyber", "source": "The Record", "type": "rss", "url": "https://therecord.media/feed"},
+    {"category": "cyber", "source": "Help Net Security", "type": "rss", "url": "https://www.helpnetsecurity.com/feed/"},
+    {"category": "cyber", "source": "CyberScoop", "type": "rss", "url": "https://cyberscoop.com/feed/"},
     {"category": "cyber", "source": "Dark Reading", "type": "rss", "url": "https://www.darkreading.com/rss.xml"},
+    {"category": "cyber", "source": "CISA Advisories", "type": "rss", "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml"},
+    {"category": "cyber", "source": "SANS ISC", "type": "rss", "url": "https://isc.sans.edu/rssfeed_full.xml"},
+    {"category": "cyber", "source": "Malwarebytes", "type": "rss", "url": "https://www.malwarebytes.com/blog/feed/index.xml"},
+    {"category": "cyber", "source": "Graham Cluley", "type": "rss", "url": "https://grahamcluley.com/feed/"},
+    {"category": "cyber", "source": "Krebs on Security", "type": "rss", "url": "https://krebsonsecurity.com/feed/"},
+    {"category": "cyber", "source": "Cyber MY", "type": "rss", "url": "https://news.google.com/rss/search?q=cybersecurity+OR+data+breach+Malaysia+when:7d&hl=en-MY&gl=MY&ceid=MY:en"},
 
     # Technology
     {"category": "tech", "source": "SoyaCincau", "type": "rss", "url": "https://soyacincau.com/feed/"},
@@ -260,10 +269,6 @@ def _parse_rss(content: bytes, category: str, source: str, limit: int = 25) -> l
 
             if not title or not link:
                 continue
-            if _is_sports(title, desc, source):
-                continue
-            if category in ("local", "viral") and not _is_malaysian_source(source, link):
-                continue
             if _is_sports(title, desc, item_source):
                 continue
             if any(dom in link.lower() for dom in _NON_MY_TREND_DOMAINS):
@@ -303,10 +308,6 @@ def _parse_rss(content: bytes, category: str, source: str, limit: int = 25) -> l
             if (now_ts - pub.timestamp()) > MAX_AGE_7D:
                 continue
             if not title or not link:
-                continue
-            if _is_sports(title, desc, source):
-                continue
-            if category in ("local", "viral") and not _is_malaysian_source(source, link):
                 continue
             if _is_sports(title, desc, item_source):
                 continue

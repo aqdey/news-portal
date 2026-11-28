@@ -13,7 +13,7 @@ const TAB_META = {
   },
   cyber: {
     label: "🛡️ Cybersecurity",
-    desc: "BleepingComputer, The Hacker News, Krebs on Security & Dark Reading (Last 7 days)",
+    desc: "BleepingComputer, The Hacker News, SecurityWeek, The Record, Help Net Security, CyberScoop, Dark Reading, CISA, SANS ISC & MY Cyber (Last 7 days)",
   },
   tech: {
     label: "💻 Technology",
