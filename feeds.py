@@ -70,9 +70,16 @@ FEEDS: list[dict[str, str]] = [
 _TAG_RE = re.compile(r"<[^>]+>")
 _WS_RE = re.compile(r"\s+")
 _NON_EN_MS_RE = re.compile(r"[¿¡ñáéíóúüçãõàèìòùâêîôûäöß]|[^\x00-\x7F\u2000-\u206F\u2100-\u27BF\U0001F300-\U0001FAFF]")
+_BLOCKED_SOURCES = (
+    "flashscore", "sofascore", "livescore", "cricbuzz", "espncricinfo",
+    "times of india", "hindustan times", "ndtv", "indian express",
+    "beritasatu", "kompas", "detik", "tribun", "cnn indonesia",
+    "liputan6", "suara.com", "bola.net", "antaranews",
+)
 _NON_MY_TREND_DOMAINS = (
     "beritasatu.com", "kompas.com", "detik.com", "tribunnews.com",
     "cnnindonesia.com", "liputan6.com", "suara.com", "bola.net", "antaranews.com",
+    "flashscore.com", "sofascore.com", "livescore.com",
 )
 
 _cache_lock = threading.Lock()
@@ -222,6 +229,9 @@ def _parse_rss(content: bytes, category: str, source: str, limit: int = 16) -> l
 
             if not title or not link:
                 continue
+            src_lower = item_source.lower()
+            if any(bad in src_lower for bad in _BLOCKED_SOURCES) or any(dom in link.lower() for dom in _NON_MY_TREND_DOMAINS):
+                continue
             metrics = {"traffic": f"{traffic} searches"} if traffic else {}
             items.append({
                 "title": title,
@@ -255,6 +265,9 @@ def _parse_rss(content: bytes, category: str, source: str, limit: int = 16) -> l
             if (now_ts - pub.timestamp()) > MAX_AGE_7D:
                 continue
             if not title or not link:
+                continue
+            src_lower = item_source.lower()
+            if any(bad in src_lower for bad in _BLOCKED_SOURCES) or any(dom in link.lower() for dom in _NON_MY_TREND_DOMAINS):
                 continue
             items.append({
                 "title": title,
