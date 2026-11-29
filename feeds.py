@@ -160,23 +160,32 @@ def _clean_text(raw: str | None, limit: int = 240) -> str:
 
 
 def _parse_dt(raw: str | None, fallback_hours_ago: int = 3) -> datetime:
+    now_gmt8 = datetime.now(GMT8)
     if not raw:
-        return datetime.now(GMT8) - timedelta(hours=fallback_hours_ago)
+        return now_gmt8 - timedelta(hours=fallback_hours_ago)
     raw = raw.strip()
+    dt = None
     try:
         dt = parsedate_to_datetime(raw)
         if dt.tzinfo is None:
             dt = dt.replace(tzinfo=timezone.utc)
-        return dt.astimezone(GMT8)
+        dt = dt.astimezone(GMT8)
     except Exception:
-        pass
-    try:
-        dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
-        if dt.tzinfo is None:
-            dt = dt.replace(tzinfo=timezone.utc)
-        return dt.astimezone(GMT8)
-    except Exception:
-        return datetime.now(GMT8) - timedelta(hours=fallback_hours_ago)
+        try:
+            dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+            dt = dt.astimezone(GMT8)
+        except Exception:
+            return now_gmt8 - timedelta(hours=fallback_hours_ago)
+
+    # Guard against broken future timestamps (e.g. wrong timezone or future-dated RSS)
+    if dt > now_gmt8 + timedelta(minutes=5):
+        shifted = dt - timedelta(hours=8)
+        if shifted <= now_gmt8 + timedelta(minutes=5):
+            return min(shifted, now_gmt8)
+        return now_gmt8 - timedelta(hours=6)
+    return dt
 
 
 def _time_ago(dt: datetime) -> str:
@@ -387,24 +396,7 @@ def get_news(force_refresh: bool = False) -> dict[str, Any]:
         for cat in ("local", "global", "cyber", "tech"):
             cat_items = grouped[cat]
             cat_items.sort(key=lambda x: x["published_ts"], reverse=True)
-            if cat == "local":
-                max_cap = 180
-                buckets: dict[str, list[dict[str, Any]]] = {}
-                for it in cat_items:
-                    key_src = "Trends" if it["source_type"] == "trend" else it["source"]
-                    buckets.setdefault(key_src, []).append(it)
-                mixed: list[dict[str, Any]] = []
-                while buckets and len(mixed) < max_cap:
-                    for k in list(buckets.keys()):
-                        if buckets[k]:
-                            mixed.append(buckets[k].pop(0))
-                        if not buckets[k]:
-                            del buckets[k]
-                        if len(mixed) >= max_cap:
-                            break
-                grouped[cat] = mixed
-            else:
-                grouped[cat] = cat_items[:100]
+            grouped[cat] = cat_items[: (180 if cat == "local" else 100)]
 
         # Latest tab: only items within last 48h across all related tabs
         now_ts = datetime.now(GMT8).timestamp()

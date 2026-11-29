@@ -24,8 +24,6 @@ const TAB_META = {
 function getInitialTab() {
   const fromHash = window.location.hash.replace("#", "").trim();
   if (TAB_META[fromHash]) return fromHash;
-  const fromStorage = localStorage.getItem("news_active_tab");
-  if (TAB_META[fromStorage]) return fromStorage;
   return "latest";
 }
 
