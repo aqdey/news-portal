@@ -24,6 +24,7 @@ MAX_AGE_LATEST_48H = 48 * 3600
 FEEDS: list[dict[str, str]] = [
     # Malaysia Local News (EN + BM, including Viral & Social)
     {"category": "local", "source": "Lowyat.net", "type": "rss", "url": "https://www.lowyat.net/feed/"},
+    {"category": "local", "source": "Lowyat.net", "type": "rss", "url": "https://www.lowyat.net/feed/?paged=2"},
     {"category": "local", "source": "SoyaCincau", "type": "rss", "url": "https://soyacincau.com/feed/"},
     {"category": "local", "source": "SoyaCincau BM", "type": "rss", "url": "https://bm.soyacincau.com/feed/"},
     {"category": "local", "source": "WeirdKaya", "type": "rss", "url": "https://weirdkaya.com/feed/"},
@@ -71,6 +72,7 @@ FEEDS: list[dict[str, str]] = [
     {"category": "tech", "source": "SoyaCincau", "type": "rss", "url": "https://soyacincau.com/feed/"},
     {"category": "tech", "source": "Amanz", "type": "rss", "url": "https://amanz.my/feed/"},
     {"category": "tech", "source": "Lowyat.net", "type": "rss", "url": "https://www.lowyat.net/feed/"},
+    {"category": "tech", "source": "Lowyat.net", "type": "rss", "url": "https://www.lowyat.net/feed/?paged=2"},
     {"category": "tech", "source": "TechNave", "type": "rss", "url": "https://technave.com/feed"},
     {"category": "tech", "source": "TechCrunch", "type": "rss", "url": "https://techcrunch.com/feed/"},
     {"category": "tech", "source": "The Verge", "type": "rss", "url": "https://www.theverge.com/rss/index.xml"},
@@ -396,7 +398,7 @@ def get_news(force_refresh: bool = False) -> dict[str, Any]:
         for cat in ("local", "global", "cyber", "tech"):
             cat_items = grouped[cat]
             cat_items.sort(key=lambda x: x["published_ts"], reverse=True)
-            grouped[cat] = cat_items[: (180 if cat == "local" else 100)]
+            grouped[cat] = cat_items[: (500 if cat == "local" else 300)]
 
         # Latest tab: only items within last 48h across all related tabs
         now_ts = datetime.now(GMT8).timestamp()
@@ -418,7 +420,7 @@ def get_news(force_refresh: bool = False) -> dict[str, Any]:
                         copy_it["parent_tab"] = tab_labels[src_cat]
                         latest_pool.append(copy_it)
         latest_pool.sort(key=lambda x: x["published_ts"], reverse=True)
-        grouped["latest"] = latest_pool[:150]
+        grouped["latest"] = latest_pool[:500]
 
         with _cache_lock:
             _cache["MY"] = (time.time(), grouped)
