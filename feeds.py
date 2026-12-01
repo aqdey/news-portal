@@ -26,21 +26,33 @@ FEEDS: list[dict[str, str]] = [
     {"category": "local", "source": "Lowyat.net", "type": "rss", "url": "https://www.lowyat.net/feed/"},
     {"category": "local", "source": "Lowyat.net", "type": "rss", "url": "https://www.lowyat.net/feed/?paged=2"},
     {"category": "local", "source": "SoyaCincau", "type": "rss", "url": "https://soyacincau.com/feed/"},
+    {"category": "local", "source": "SoyaCincau", "type": "rss", "url": "https://soyacincau.com/feed/?paged=2"},
     {"category": "local", "source": "SoyaCincau BM", "type": "rss", "url": "https://bm.soyacincau.com/feed/"},
+    {"category": "local", "source": "SoyaCincau BM", "type": "rss", "url": "https://bm.soyacincau.com/feed/?paged=2"},
     {"category": "local", "source": "WeirdKaya", "type": "rss", "url": "https://weirdkaya.com/feed/"},
+    {"category": "local", "source": "WeirdKaya", "type": "rss", "url": "https://weirdkaya.com/feed/?paged=2"},
     {"category": "local", "source": "Lobak Merah", "type": "rss", "url": "https://lobakmerah.com/feed/"},
+    {"category": "local", "source": "Lobak Merah", "type": "rss", "url": "https://lobakmerah.com/feed/?paged=2"},
     {"category": "local", "source": "Siakap Keli", "type": "rss", "url": "https://siakapkeli.my/feed/"},
+    {"category": "local", "source": "Siakap Keli", "type": "rss", "url": "https://siakapkeli.my/feed/?paged=2"},
     {"category": "local", "source": "Oh! Media", "type": "rss", "url": "https://ohmedia.my/feed/"},
+    {"category": "local", "source": "Oh! Media", "type": "rss", "url": "https://ohmedia.my/feed/?paged=2"},
     {"category": "local", "source": "The Rakyat Post", "type": "rss", "url": "https://www.therakyatpost.com/feed/"},
+    {"category": "local", "source": "The Rakyat Post", "type": "rss", "url": "https://www.therakyatpost.com/feed/?paged=2"},
     {"category": "local", "source": "SAYS", "type": "rss", "url": "https://news.google.com/rss/search?q=site:says.com+when:7d&hl=en-MY&gl=MY&ceid=MY:en"},
     {"category": "local", "source": "World of Buzz", "type": "rss", "url": "https://worldofbuzz.com/feed/"},
+    {"category": "local", "source": "World of Buzz", "type": "rss", "url": "https://worldofbuzz.com/feed/?paged=2"},
     {"category": "local", "source": "Paul Tan", "type": "rss", "url": "https://paultan.org/feed/"},
+    {"category": "local", "source": "Paul Tan", "type": "rss", "url": "https://paultan.org/feed/?paged=2"},
     {"category": "local", "source": "Amanz", "type": "rss", "url": "https://amanz.my/feed/"},
+    {"category": "local", "source": "Amanz", "type": "rss", "url": "https://amanz.my/feed/?paged=2"},
     {"category": "local", "source": "TechNave", "type": "rss", "url": "https://technave.com/feed"},
     {"category": "local", "source": "CARI Forum", "type": "rss", "url": "https://bm.cari.com.my/forum.php?mod=rss"},
     {"category": "local", "source": "Malay Mail", "type": "rss", "url": "https://www.malaymail.com/feed/rss/malaysia"},
     {"category": "local", "source": "Free Malaysia Today", "type": "rss", "url": "https://www.freemalaysiatoday.com/feed/"},
     {"category": "local", "source": "Astro Awani", "type": "rss", "url": "https://www.astroawani.com/rss/latest/public"},
+    {"category": "local", "source": "The Star", "type": "rss", "url": "https://news.google.com/rss/search?q=site:thestar.com.my+when:7d&hl=en-MY&gl=MY&ceid=MY:en"},
+    {"category": "local", "source": "Sinar Daily", "type": "rss", "url": "https://news.google.com/rss/search?q=site:sinardaily.my+when:7d&hl=en-MY&gl=MY&ceid=MY:en"},
     {"category": "local", "source": "Google News MY (EN)", "type": "rss", "url": "https://news.google.com/rss?hl=en-MY&gl=MY&ceid=MY:en"},
     {"category": "local", "source": "Google News MY (BM)", "type": "rss", "url": "https://news.google.com/rss?hl=ms-MY&gl=MY&ceid=MY:ms"},
     {"category": "local", "source": "Viral MY (BM)", "type": "rss", "url": "https://news.google.com/rss/search?q=Malaysia+viral+OR+tular+when:7d&hl=ms-MY&gl=MY&ceid=MY:ms"},
@@ -96,7 +108,7 @@ _SPORTS_SOURCES = (
 )
 _MY_ALLOWED_SOURCES = (
     "malay mail", "free malaysia today", "fmt", "the star", "nst", "new straits times",
-    "berita harian", "bharian", "harian metro", "hmetro", "sinar harian", "utusan",
+    "berita harian", "bharian", "harian metro", "hmetro", "sinar harian", "sinar daily", "sinardaily", "utusan",
     "astro awani", "bernama", "malaysiakini", "the edge", "borneo post", "kosmo",
     "says", "world of buzz", "soyacincau", "lowyat", "paul tan", "amanz", "technave",
     "cari", "the vibes", "focus malaysia", "malaysian reserve", "weirdkaya", "trp",
@@ -398,7 +410,7 @@ def get_news(force_refresh: bool = False) -> dict[str, Any]:
         for cat in ("local", "global", "cyber", "tech"):
             cat_items = grouped[cat]
             cat_items.sort(key=lambda x: x["published_ts"], reverse=True)
-            grouped[cat] = cat_items[: (500 if cat == "local" else 300)]
+            grouped[cat] = cat_items[: (800 if cat == "local" else 300)]
 
         # Latest tab: only items within last 48h across all related tabs
         now_ts = datetime.now(GMT8).timestamp()
@@ -420,7 +432,7 @@ def get_news(force_refresh: bool = False) -> dict[str, Any]:
                         copy_it["parent_tab"] = tab_labels[src_cat]
                         latest_pool.append(copy_it)
         latest_pool.sort(key=lambda x: x["published_ts"], reverse=True)
-        grouped["latest"] = latest_pool[:500]
+        grouped["latest"] = latest_pool[:800]
 
         with _cache_lock:
             _cache["MY"] = (time.time(), grouped)
