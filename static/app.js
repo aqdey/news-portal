@@ -36,6 +36,7 @@ function setActiveTabButton(cat) {
 const state = {
   data: null,
   activeCat: getInitialTab(),
+  lang: localStorage.getItem("news_lang") || "all",
   query: "",
   showAll: false,
   readUrls: new Set(JSON.parse(localStorage.getItem("news_read") || "[]")),
@@ -48,9 +49,17 @@ const els = {
   searchInput: document.getElementById("searchInput"),
   refreshBtn: document.getElementById("refreshBtn"),
   themeBtn: document.getElementById("themeBtn"),
+  langSwitch: document.getElementById("langSwitch"),
   catNav: document.getElementById("catNav"),
   clearReadBtn: document.getElementById("clearReadBtn"),
 };
+
+function setActiveLangButton(lang) {
+  if (!els.langSwitch) return;
+  els.langSwitch.querySelectorAll(".lang-pill").forEach((b) => {
+    b.classList.toggle("active", b.dataset.lang === lang);
+  });
+}
 
 function initTheme() {
   const saved = localStorage.getItem("news_theme") || "light";
@@ -87,8 +96,12 @@ function escapeHtml(str) {
 }
 
 function filterItems(items, q) {
-  if (!q) return items;
-  return items.filter((it) =>
+  let out = items;
+  if (state.lang !== "all") {
+    out = out.filter((it) => (it.lang || "en") === state.lang);
+  }
+  if (!q) return out;
+  return out.filter((it) =>
     (it.title + " " + it.summary + " " + it.source + " " + (it.parent_tab || "")).toLowerCase().includes(q)
   );
 }
@@ -183,8 +196,18 @@ async function loadNews(forceRefresh = false) {
 }
 
 initTheme();
+setActiveLangButton(state.lang);
 els.themeBtn.addEventListener("click", toggleTheme);
 els.refreshBtn.addEventListener("click", () => loadNews(true));
+els.langSwitch.addEventListener("click", (e) => {
+  const btn = e.target.closest(".lang-pill");
+  if (!btn) return;
+  state.lang = btn.dataset.lang;
+  state.showAll = false;
+  localStorage.setItem("news_lang", state.lang);
+  setActiveLangButton(state.lang);
+  renderActiveTab();
+});
 els.searchInput.addEventListener("input", (e) => {
   state.query = e.target.value;
   renderActiveTab();

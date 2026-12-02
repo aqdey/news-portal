@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Daily News — Latest, Malaysia Local, Global, Cybersecurity &amp; Technology</title>
-  <link rel="stylesheet" href="/static/style.css?v=4" />
+  <link rel="stylesheet" href="/static/style.css?v=5" />
 </head>
 <body>
   <header class="topbar">
@@ -20,6 +20,11 @@
       <div class="controls">
         <div class="search-wrap">
           <input id="searchInput" type="search" placeholder="Search headlines, sources..." autocomplete="off" />
+        </div>
+        <div class="lang-switch" id="langSwitch" role="group" aria-label="Language filter">
+          <button class="lang-pill active" data-lang="all">All</button>
+          <button class="lang-pill" data-lang="en">English</button>
+          <button class="lang-pill" data-lang="ms">Malay</button>
         </div>
         <span class="location-badge" title="Location fixed to Malaysia">🇲🇾 Malaysia</span>
         <button id="refreshBtn" class="btn" title="Refresh all feeds now">↻ Refresh</button>
@@ -50,6 +55,6 @@
     <button id="clearReadBtn" class="link-btn">Clear read history</button>
   </footer>
 
-  <script src="/static/app.js?v=9"></script>
+  <script src="/static/app.js?v=10"></script>
 </body>
 </html>

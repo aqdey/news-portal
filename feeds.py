@@ -23,72 +23,72 @@ MAX_AGE_LATEST_48H = 48 * 3600
 
 FEEDS: list[dict[str, str]] = [
     # Malaysia Local News (EN + BM, including Viral & Social)
-    {"category": "local", "source": "Lowyat.net", "type": "rss", "url": "https://www.lowyat.net/feed/"},
-    {"category": "local", "source": "Lowyat.net", "type": "rss", "url": "https://www.lowyat.net/feed/?paged=2"},
-    {"category": "local", "source": "SoyaCincau", "type": "rss", "url": "https://soyacincau.com/feed/"},
-    {"category": "local", "source": "SoyaCincau", "type": "rss", "url": "https://soyacincau.com/feed/?paged=2"},
-    {"category": "local", "source": "SoyaCincau BM", "type": "rss", "url": "https://bm.soyacincau.com/feed/"},
-    {"category": "local", "source": "SoyaCincau BM", "type": "rss", "url": "https://bm.soyacincau.com/feed/?paged=2"},
-    {"category": "local", "source": "WeirdKaya", "type": "rss", "url": "https://weirdkaya.com/feed/"},
-    {"category": "local", "source": "WeirdKaya", "type": "rss", "url": "https://weirdkaya.com/feed/?paged=2"},
-    {"category": "local", "source": "Lobak Merah", "type": "rss", "url": "https://lobakmerah.com/feed/"},
-    {"category": "local", "source": "Lobak Merah", "type": "rss", "url": "https://lobakmerah.com/feed/?paged=2"},
-    {"category": "local", "source": "Siakap Keli", "type": "rss", "url": "https://siakapkeli.my/feed/"},
-    {"category": "local", "source": "Siakap Keli", "type": "rss", "url": "https://siakapkeli.my/feed/?paged=2"},
-    {"category": "local", "source": "Oh! Media", "type": "rss", "url": "https://ohmedia.my/feed/"},
-    {"category": "local", "source": "Oh! Media", "type": "rss", "url": "https://ohmedia.my/feed/?paged=2"},
-    {"category": "local", "source": "The Rakyat Post", "type": "rss", "url": "https://www.therakyatpost.com/feed/"},
-    {"category": "local", "source": "The Rakyat Post", "type": "rss", "url": "https://www.therakyatpost.com/feed/?paged=2"},
-    {"category": "local", "source": "SAYS", "type": "rss", "url": "https://news.google.com/rss/search?q=site:says.com+when:7d&hl=en-MY&gl=MY&ceid=MY:en"},
-    {"category": "local", "source": "World of Buzz", "type": "rss", "url": "https://worldofbuzz.com/feed/"},
-    {"category": "local", "source": "World of Buzz", "type": "rss", "url": "https://worldofbuzz.com/feed/?paged=2"},
-    {"category": "local", "source": "Paul Tan", "type": "rss", "url": "https://paultan.org/feed/"},
-    {"category": "local", "source": "Paul Tan", "type": "rss", "url": "https://paultan.org/feed/?paged=2"},
-    {"category": "local", "source": "Amanz", "type": "rss", "url": "https://amanz.my/feed/"},
-    {"category": "local", "source": "Amanz", "type": "rss", "url": "https://amanz.my/feed/?paged=2"},
-    {"category": "local", "source": "TechNave", "type": "rss", "url": "https://technave.com/feed"},
-    {"category": "local", "source": "CARI Forum", "type": "rss", "url": "https://bm.cari.com.my/forum.php?mod=rss"},
-    {"category": "local", "source": "Malay Mail", "type": "rss", "url": "https://www.malaymail.com/feed/rss/malaysia"},
-    {"category": "local", "source": "Free Malaysia Today", "type": "rss", "url": "https://www.freemalaysiatoday.com/feed/"},
-    {"category": "local", "source": "Astro Awani", "type": "rss", "url": "https://www.astroawani.com/rss/latest/public"},
-    {"category": "local", "source": "The Star", "type": "rss", "url": "https://news.google.com/rss/search?q=site:thestar.com.my+when:7d&hl=en-MY&gl=MY&ceid=MY:en"},
-    {"category": "local", "source": "Sinar Daily", "type": "rss", "url": "https://news.google.com/rss/search?q=site:sinardaily.my+when:7d&hl=en-MY&gl=MY&ceid=MY:en"},
-    {"category": "local", "source": "Google News MY (EN)", "type": "rss", "url": "https://news.google.com/rss?hl=en-MY&gl=MY&ceid=MY:en"},
-    {"category": "local", "source": "Google News MY (BM)", "type": "rss", "url": "https://news.google.com/rss?hl=ms-MY&gl=MY&ceid=MY:ms"},
-    {"category": "local", "source": "Viral MY (BM)", "type": "rss", "url": "https://news.google.com/rss/search?q=Malaysia+viral+OR+tular+when:7d&hl=ms-MY&gl=MY&ceid=MY:ms"},
-    {"category": "local", "source": "Viral MY (EN)", "type": "rss", "url": "https://news.google.com/rss/search?q=Malaysia+viral+OR+trending+when:7d&hl=en-MY&gl=MY&ceid=MY:en"},
-    {"category": "local", "source": "Google Trends MY", "type": "rss", "url": "https://trends.google.com/trending/rss?geo=MY"},
+    {"category": "local", "lang": "en", "source": "Lowyat.net", "type": "rss", "url": "https://www.lowyat.net/feed/"},
+    {"category": "local", "lang": "en", "source": "Lowyat.net", "type": "rss", "url": "https://www.lowyat.net/feed/?paged=2"},
+    {"category": "local", "lang": "en", "source": "SoyaCincau", "type": "rss", "url": "https://soyacincau.com/feed/"},
+    {"category": "local", "lang": "en", "source": "SoyaCincau", "type": "rss", "url": "https://soyacincau.com/feed/?paged=2"},
+    {"category": "local", "lang": "ms", "source": "SoyaCincau BM", "type": "rss", "url": "https://bm.soyacincau.com/feed/"},
+    {"category": "local", "lang": "ms", "source": "SoyaCincau BM", "type": "rss", "url": "https://bm.soyacincau.com/feed/?paged=2"},
+    {"category": "local", "lang": "en", "source": "WeirdKaya", "type": "rss", "url": "https://weirdkaya.com/feed/"},
+    {"category": "local", "lang": "en", "source": "WeirdKaya", "type": "rss", "url": "https://weirdkaya.com/feed/?paged=2"},
+    {"category": "local", "lang": "ms", "source": "Lobak Merah", "type": "rss", "url": "https://lobakmerah.com/feed/"},
+    {"category": "local", "lang": "ms", "source": "Lobak Merah", "type": "rss", "url": "https://lobakmerah.com/feed/?paged=2"},
+    {"category": "local", "lang": "ms", "source": "Siakap Keli", "type": "rss", "url": "https://siakapkeli.my/feed/"},
+    {"category": "local", "lang": "ms", "source": "Siakap Keli", "type": "rss", "url": "https://siakapkeli.my/feed/?paged=2"},
+    {"category": "local", "lang": "ms", "source": "Oh! Media", "type": "rss", "url": "https://ohmedia.my/feed/"},
+    {"category": "local", "lang": "ms", "source": "Oh! Media", "type": "rss", "url": "https://ohmedia.my/feed/?paged=2"},
+    {"category": "local", "lang": "en", "source": "The Rakyat Post", "type": "rss", "url": "https://www.therakyatpost.com/feed/"},
+    {"category": "local", "lang": "en", "source": "The Rakyat Post", "type": "rss", "url": "https://www.therakyatpost.com/feed/?paged=2"},
+    {"category": "local", "lang": "en", "source": "SAYS", "type": "rss", "url": "https://news.google.com/rss/search?q=site:says.com+when:7d&hl=en-MY&gl=MY&ceid=MY:en"},
+    {"category": "local", "lang": "en", "source": "World of Buzz", "type": "rss", "url": "https://worldofbuzz.com/feed/"},
+    {"category": "local", "lang": "en", "source": "World of Buzz", "type": "rss", "url": "https://worldofbuzz.com/feed/?paged=2"},
+    {"category": "local", "lang": "en", "source": "Paul Tan", "type": "rss", "url": "https://paultan.org/feed/"},
+    {"category": "local", "lang": "en", "source": "Paul Tan", "type": "rss", "url": "https://paultan.org/feed/?paged=2"},
+    {"category": "local", "lang": "ms", "source": "Amanz", "type": "rss", "url": "https://amanz.my/feed/"},
+    {"category": "local", "lang": "ms", "source": "Amanz", "type": "rss", "url": "https://amanz.my/feed/?paged=2"},
+    {"category": "local", "lang": "en", "source": "TechNave", "type": "rss", "url": "https://technave.com/feed"},
+    {"category": "local", "lang": "ms", "source": "CARI Forum", "type": "rss", "url": "https://bm.cari.com.my/forum.php?mod=rss"},
+    {"category": "local", "lang": "en", "source": "Malay Mail", "type": "rss", "url": "https://www.malaymail.com/feed/rss/malaysia"},
+    {"category": "local", "lang": "en", "source": "Free Malaysia Today", "type": "rss", "url": "https://www.freemalaysiatoday.com/feed/"},
+    {"category": "local", "lang": "ms", "source": "Astro Awani", "type": "rss", "url": "https://www.astroawani.com/rss/latest/public"},
+    {"category": "local", "lang": "en", "source": "The Star", "type": "rss", "url": "https://news.google.com/rss/search?q=site:thestar.com.my+when:7d&hl=en-MY&gl=MY&ceid=MY:en"},
+    {"category": "local", "lang": "en", "source": "Sinar Daily", "type": "rss", "url": "https://news.google.com/rss/search?q=site:sinardaily.my+when:7d&hl=en-MY&gl=MY&ceid=MY:en"},
+    {"category": "local", "lang": "en", "source": "Google News MY (EN)", "type": "rss", "url": "https://news.google.com/rss?hl=en-MY&gl=MY&ceid=MY:en"},
+    {"category": "local", "lang": "ms", "source": "Google News MY (BM)", "type": "rss", "url": "https://news.google.com/rss?hl=ms-MY&gl=MY&ceid=MY:ms"},
+    {"category": "local", "lang": "ms", "source": "Viral MY (BM)", "type": "rss", "url": "https://news.google.com/rss/search?q=Malaysia+viral+OR+tular+when:7d&hl=ms-MY&gl=MY&ceid=MY:ms"},
+    {"category": "local", "lang": "en", "source": "Viral MY (EN)", "type": "rss", "url": "https://news.google.com/rss/search?q=Malaysia+viral+OR+trending+when:7d&hl=en-MY&gl=MY&ceid=MY:en"},
+    {"category": "local", "lang": "en", "source": "Google Trends MY", "type": "rss", "url": "https://trends.google.com/trending/rss?geo=MY"},
 
     # Global & Asia News
-    {"category": "global", "source": "CNA Asia", "type": "rss", "url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6511"},
-    {"category": "global", "source": "Asia News", "type": "rss", "url": "https://news.google.com/rss/search?q=Asia+news+when:7d&hl=en-MY&gl=MY&ceid=MY:en"},
-    {"category": "global", "source": "BBC World", "type": "rss", "url": "https://feeds.bbci.co.uk/news/world/rss.xml"},
-    {"category": "global", "source": "Al Jazeera", "type": "rss", "url": "https://www.aljazeera.com/xml/rss/all.xml"},
+    {"category": "global", "lang": "en", "source": "CNA Asia", "type": "rss", "url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6511"},
+    {"category": "global", "lang": "en", "source": "Asia News", "type": "rss", "url": "https://news.google.com/rss/search?q=Asia+news+when:7d&hl=en-MY&gl=MY&ceid=MY:en"},
+    {"category": "global", "lang": "en", "source": "BBC World", "type": "rss", "url": "https://feeds.bbci.co.uk/news/world/rss.xml"},
+    {"category": "global", "lang": "en", "source": "Al Jazeera", "type": "rss", "url": "https://www.aljazeera.com/xml/rss/all.xml"},
 
     # Cybersecurity
-    {"category": "cyber", "source": "BleepingComputer", "type": "rss", "url": "https://www.bleepingcomputer.com/feed/"},
-    {"category": "cyber", "source": "The Hacker News", "type": "rss", "url": "https://feeds.feedburner.com/TheHackersNews"},
-    {"category": "cyber", "source": "SecurityWeek", "type": "rss", "url": "https://www.securityweek.com/feed/"},
-    {"category": "cyber", "source": "The Record", "type": "rss", "url": "https://therecord.media/feed"},
-    {"category": "cyber", "source": "Help Net Security", "type": "rss", "url": "https://www.helpnetsecurity.com/feed/"},
-    {"category": "cyber", "source": "CyberScoop", "type": "rss", "url": "https://cyberscoop.com/feed/"},
-    {"category": "cyber", "source": "Dark Reading", "type": "rss", "url": "https://www.darkreading.com/rss.xml"},
-    {"category": "cyber", "source": "CISA Advisories", "type": "rss", "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml"},
-    {"category": "cyber", "source": "SANS ISC", "type": "rss", "url": "https://isc.sans.edu/rssfeed_full.xml"},
-    {"category": "cyber", "source": "Malwarebytes", "type": "rss", "url": "https://www.malwarebytes.com/blog/feed/index.xml"},
-    {"category": "cyber", "source": "Graham Cluley", "type": "rss", "url": "https://grahamcluley.com/feed/"},
-    {"category": "cyber", "source": "Krebs on Security", "type": "rss", "url": "https://krebsonsecurity.com/feed/"},
-    {"category": "cyber", "source": "Cyber MY", "type": "rss", "url": "https://news.google.com/rss/search?q=cybersecurity+OR+data+breach+Malaysia+when:7d&hl=en-MY&gl=MY&ceid=MY:en"},
+    {"category": "cyber", "lang": "en", "source": "BleepingComputer", "type": "rss", "url": "https://www.bleepingcomputer.com/feed/"},
+    {"category": "cyber", "lang": "en", "source": "The Hacker News", "type": "rss", "url": "https://feeds.feedburner.com/TheHackersNews"},
+    {"category": "cyber", "lang": "en", "source": "SecurityWeek", "type": "rss", "url": "https://www.securityweek.com/feed/"},
+    {"category": "cyber", "lang": "en", "source": "The Record", "type": "rss", "url": "https://therecord.media/feed"},
+    {"category": "cyber", "lang": "en", "source": "Help Net Security", "type": "rss", "url": "https://www.helpnetsecurity.com/feed/"},
+    {"category": "cyber", "lang": "en", "source": "CyberScoop", "type": "rss", "url": "https://cyberscoop.com/feed/"},
+    {"category": "cyber", "lang": "en", "source": "Dark Reading", "type": "rss", "url": "https://www.darkreading.com/rss.xml"},
+    {"category": "cyber", "lang": "en", "source": "CISA Advisories", "type": "rss", "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml"},
+    {"category": "cyber", "lang": "en", "source": "SANS ISC", "type": "rss", "url": "https://isc.sans.edu/rssfeed_full.xml"},
+    {"category": "cyber", "lang": "en", "source": "Malwarebytes", "type": "rss", "url": "https://www.malwarebytes.com/blog/feed/index.xml"},
+    {"category": "cyber", "lang": "en", "source": "Graham Cluley", "type": "rss", "url": "https://grahamcluley.com/feed/"},
+    {"category": "cyber", "lang": "en", "source": "Krebs on Security", "type": "rss", "url": "https://krebsonsecurity.com/feed/"},
+    {"category": "cyber", "lang": "en", "source": "Cyber MY", "type": "rss", "url": "https://news.google.com/rss/search?q=cybersecurity+OR+data+breach+Malaysia+when:7d&hl=en-MY&gl=MY&ceid=MY:en"},
 
     # Technology
-    {"category": "tech", "source": "SoyaCincau", "type": "rss", "url": "https://soyacincau.com/feed/"},
-    {"category": "tech", "source": "Amanz", "type": "rss", "url": "https://amanz.my/feed/"},
-    {"category": "tech", "source": "Lowyat.net", "type": "rss", "url": "https://www.lowyat.net/feed/"},
-    {"category": "tech", "source": "Lowyat.net", "type": "rss", "url": "https://www.lowyat.net/feed/?paged=2"},
-    {"category": "tech", "source": "TechNave", "type": "rss", "url": "https://technave.com/feed"},
-    {"category": "tech", "source": "TechCrunch", "type": "rss", "url": "https://techcrunch.com/feed/"},
-    {"category": "tech", "source": "The Verge", "type": "rss", "url": "https://www.theverge.com/rss/index.xml"},
-    {"category": "tech", "source": "Ars Technica", "type": "rss", "url": "https://feeds.arstechnica.com/arstechnica/index"},
+    {"category": "tech", "lang": "en", "source": "SoyaCincau", "type": "rss", "url": "https://soyacincau.com/feed/"},
+    {"category": "tech", "lang": "ms", "source": "Amanz", "type": "rss", "url": "https://amanz.my/feed/"},
+    {"category": "tech", "lang": "en", "source": "Lowyat.net", "type": "rss", "url": "https://www.lowyat.net/feed/"},
+    {"category": "tech", "lang": "en", "source": "Lowyat.net", "type": "rss", "url": "https://www.lowyat.net/feed/?paged=2"},
+    {"category": "tech", "lang": "en", "source": "TechNave", "type": "rss", "url": "https://technave.com/feed"},
+    {"category": "tech", "lang": "en", "source": "TechCrunch", "type": "rss", "url": "https://techcrunch.com/feed/"},
+    {"category": "tech", "lang": "en", "source": "The Verge", "type": "rss", "url": "https://www.theverge.com/rss/index.xml"},
+    {"category": "tech", "lang": "en", "source": "Ars Technica", "type": "rss", "url": "https://feeds.arstechnica.com/arstechnica/index"},
 ]
 
 _TAG_RE = re.compile(r"<[^>]+>")
@@ -129,6 +129,33 @@ def _is_sports(title: str, desc: str, source: str) -> bool:
         return True
     text = f"{title} {desc}"
     return bool(_SPORTS_RE.search(text))
+
+
+_MS_WORDS = frozenset({
+    "dan", "yang", "untuk", "dengan", "ini", "itu", "dari", "pada", "tidak", "akan", "dalam", "ada",
+    "atau", "di", "ke", "oleh", "kerana", "selepas", "sebelum", "serta", "bukan", "sudah", "belum",
+    "masih", "jika", "apabila", "katanya", "berkata", "menurut", "tetapi", "namun", "juga", "adalah",
+    "boleh", "perlu", "telah", "sedang", "sebagai", "antara", "kepada", "daripada", "terhadap",
+    "polis", "kerajaan", "menteri", "rakyat", "negara", "hari", "orang", "rumah", "jalan", "air",
+})
+_EN_WORDS = frozenset({
+    "the", "and", "for", "that", "with", "this", "from", "are", "was", "have", "not", "will", "about",
+    "after", "before", "says", "said", "over", "into", "new", "how", "why", "what", "when", "where",
+    "who", "which", "their", "they", "been", "being", "has", "had", "more", "than", "could", "would",
+    "should", "under", "between", "against", "amid", "during", "while", "because", "government",
+})
+
+
+def _detect_lang(title: str, desc: str, default_lang: str = "en") -> str:
+    """Detect whether an article is English ('en') or Malay ('ms')."""
+    words = {w.strip(".,!?:;\"'()[]—–-") for w in f"{title} {desc}".lower().split()}
+    ms_hits = len(words & _MS_WORDS)
+    en_hits = len(words & _EN_WORDS)
+    if ms_hits > en_hits:
+        return "ms"
+    if en_hits > ms_hits:
+        return "en"
+    return default_lang
 
 
 def _is_malaysian_source(source: str, link: str) -> bool:
@@ -237,7 +264,7 @@ def _extract_rss_image(elem: ET.Element) -> str:
     return ""
 
 
-def _parse_rss(content: bytes, category: str, source: str, limit: int = 25) -> list[dict[str, Any]]:
+def _parse_rss(content: bytes, category: str, source: str, limit: int = 25, default_lang: str = "en") -> list[dict[str, Any]]:
     root = ET.fromstring(content.lstrip(b"\xef\xbb\xbf \t\r\n"))
     items: list[dict[str, Any]] = []
     root_name = _local_name(root.tag)
@@ -308,6 +335,7 @@ def _parse_rss(content: bytes, category: str, source: str, limit: int = 25) -> l
                 "source": item_source,
                 "source_type": "trend" if traffic else "news",
                 "category": category,
+                "lang": _detect_lang(title, desc, default_lang),
                 "published_ts": pub.timestamp(),
                 "published_gmt8": pub.strftime("%H:%M"),
                 "time_ago": _time_ago(pub),
@@ -347,6 +375,7 @@ def _parse_rss(content: bytes, category: str, source: str, limit: int = 25) -> l
                 "source": source,
                 "source_type": "news",
                 "category": category,
+                "lang": _detect_lang(title, desc, default_lang),
                 "published_ts": pub.timestamp(),
                 "published_gmt8": pub.strftime("%H:%M"),
                 "time_ago": _time_ago(pub),
@@ -360,7 +389,7 @@ def _fetch_single(client: httpx.Client, feed: dict[str, str]) -> list[dict[str, 
     try:
         resp = client.get(feed["url"])
         resp.raise_for_status()
-        return _parse_rss(resp.content, feed["category"], feed["source"])
+        return _parse_rss(resp.content, feed["category"], feed["source"], default_lang=feed.get("lang", "en"))
     except Exception:
         return []
 
