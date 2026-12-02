@@ -21,7 +21,7 @@ const TAB_META = {
   },
   health: {
     label: "🩺 Health",
-    desc: "Healthline, Medical News Today, BBC Health, Health.com, ScienceDaily, Mayo Clinic & Malaysia Health EN/BM (Last 7 days)",
+    desc: "Healthline, Medical News Today, BBC Health, Health.com, ScienceDaily & Malaysia Health EN/BM (Last 7 days)",
   },
 };
 

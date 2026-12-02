@@ -101,7 +101,6 @@ FEEDS: list[dict[str, str]] = [
     {"category": "health", "lang": "en", "source": "BBC Health", "type": "rss", "url": "https://feeds.bbci.co.uk/news/health/rss.xml"},
     {"category": "health", "lang": "en", "source": "Health.com", "type": "rss", "url": "https://news.google.com/rss/search?q=site:health.com+when:7d&hl=en-US&gl=US&ceid=US:en"},
     {"category": "health", "lang": "en", "source": "ScienceDaily Health", "type": "rss", "url": "https://www.sciencedaily.com/rss/health_medicine.xml"},
-    {"category": "health", "lang": "en", "source": "Mayo Clinic", "type": "rss", "url": "https://news.google.com/rss/search?q=site:mayoclinic.org+when:7d&hl=en-US&gl=US&ceid=US:en"},
     {"category": "health", "lang": "en", "source": "Health MY (EN)", "type": "rss", "url": "https://news.google.com/rss/search?q=health+OR+KKM+Malaysia+when:7d&hl=en-MY&gl=MY&ceid=MY:en"},
     {"category": "health", "lang": "ms", "source": "Kesihatan MY (BM)", "type": "rss", "url": "https://news.google.com/rss/search?q=kesihatan+OR+KKM+Malaysia+when:7d&hl=ms-MY&gl=MY&ceid=MY:ms"},
 ]
