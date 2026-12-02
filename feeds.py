@@ -86,9 +86,13 @@ FEEDS: list[dict[str, str]] = [
     {"category": "tech", "lang": "ms", "source": "Amanz", "type": "rss", "url": "https://amanz.my/feed/"},
     {"category": "tech", "lang": "en", "source": "Lowyat.net", "type": "rss", "url": "https://www.lowyat.net/feed/"},
     {"category": "tech", "lang": "en", "source": "Lowyat.net", "type": "rss", "url": "https://www.lowyat.net/feed/?paged=2"},
+    {"category": "tech", "lang": "en", "source": "The Star Tech", "type": "rss", "url": "https://news.google.com/rss/search?q=site:thestar.com.my/tech+when:7d&hl=en-MY&gl=MY&ceid=MY:en"},
+    {"category": "tech", "lang": "en", "source": "Tech in Asia", "type": "rss", "url": "https://www.techinasia.com/feed"},
     {"category": "tech", "lang": "en", "source": "TechNave", "type": "rss", "url": "https://technave.com/feed"},
-    {"category": "tech", "lang": "en", "source": "TechCrunch", "type": "rss", "url": "https://techcrunch.com/feed/"},
     {"category": "tech", "lang": "en", "source": "The Verge", "type": "rss", "url": "https://www.theverge.com/rss/index.xml"},
+    {"category": "tech", "lang": "en", "source": "TechCrunch", "type": "rss", "url": "https://techcrunch.com/feed/"},
+    {"category": "tech", "lang": "en", "source": "CNET", "type": "rss", "url": "https://www.cnet.com/rss/news/"},
+    {"category": "tech", "lang": "en", "source": "InfoWorld", "type": "rss", "url": "https://www.infoworld.com/feed/"},
     {"category": "tech", "lang": "en", "source": "Ars Technica", "type": "rss", "url": "https://feeds.arstechnica.com/arstechnica/index"},
 ]
 

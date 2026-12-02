@@ -17,7 +17,7 @@ const TAB_META = {
   },
   tech: {
     label: "💻 Technology",
-    desc: "SoyaCincau, Amanz, Lowyat.net, TechNave, TechCrunch, The Verge & Ars Technica (Last 7 days)",
+    desc: "Lowyat.net, The Star Tech, Tech in Asia, SoyaCincau, Amanz, TechNave, The Verge, TechCrunch, CNET, InfoWorld & Ars Technica (Last 7 days)",
   },
 };
 
