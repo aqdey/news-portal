@@ -73,8 +73,9 @@ FEEDS: list[dict[str, str]] = [
     {"category": "cyber", "lang": "en", "source": "Help Net Security", "type": "rss", "url": "https://www.helpnetsecurity.com/feed/"},
     {"category": "cyber", "lang": "en", "source": "CyberScoop", "type": "rss", "url": "https://cyberscoop.com/feed/"},
     {"category": "cyber", "lang": "en", "source": "Dark Reading", "type": "rss", "url": "https://www.darkreading.com/rss.xml"},
+    {"category": "cyber", "lang": "en", "source": "Cybersecurity Dive", "type": "rss", "url": "https://www.cybersecuritydive.com/feeds/news/"},
+    {"category": "cyber", "lang": "en", "source": "eSecurity Planet", "type": "rss", "url": "https://www.esecurityplanet.com/feed/"},
     {"category": "cyber", "lang": "en", "source": "CISA Advisories", "type": "rss", "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml"},
-    {"category": "cyber", "lang": "en", "source": "SANS ISC", "type": "rss", "url": "https://isc.sans.edu/rssfeed_full.xml"},
     {"category": "cyber", "lang": "en", "source": "Malwarebytes", "type": "rss", "url": "https://www.malwarebytes.com/blog/feed/index.xml"},
     {"category": "cyber", "lang": "en", "source": "Graham Cluley", "type": "rss", "url": "https://grahamcluley.com/feed/"},
     {"category": "cyber", "lang": "en", "source": "Krebs on Security", "type": "rss", "url": "https://krebsonsecurity.com/feed/"},
@@ -362,11 +363,11 @@ def _parse_rss(content: bytes, category: str, source: str, limit: int = 25, defa
                 continue
             if not title or not link:
                 continue
-            if _is_sports(title, desc, item_source):
+            if _is_sports(title, desc, source):
                 continue
             if any(dom in link.lower() for dom in _NON_MY_TREND_DOMAINS):
                 continue
-            if category in ("local", "viral") and not _is_malaysian_source(item_source, link):
+            if category in ("local", "viral") and not _is_malaysian_source(source, link):
                 continue
             items.append({
                 "title": title,
