@@ -19,6 +19,10 @@ const TAB_META = {
     label: "💻 Technology",
     desc: "Lowyat.net, The Star Tech, Tech in Asia, SoyaCincau, Amanz, TechNave, The Verge, TechCrunch, CNET, InfoWorld & Ars Technica (Last 7 days)",
   },
+  health: {
+    label: "🩺 Health",
+    desc: "Healthline, Medical News Today, BBC Health, Health.com, ScienceDaily, Mayo Clinic & Malaysia Health EN/BM (Last 7 days)",
+  },
 };
 
 function getInitialTab() {

@@ -94,6 +94,16 @@ FEEDS: list[dict[str, str]] = [
     {"category": "tech", "lang": "en", "source": "CNET", "type": "rss", "url": "https://www.cnet.com/rss/news/"},
     {"category": "tech", "lang": "en", "source": "InfoWorld", "type": "rss", "url": "https://www.infoworld.com/feed/"},
     {"category": "tech", "lang": "en", "source": "Ars Technica", "type": "rss", "url": "https://feeds.arstechnica.com/arstechnica/index"},
+
+    # Health
+    {"category": "health", "lang": "en", "source": "Healthline", "type": "rss", "url": "https://news.google.com/rss/search?q=site:healthline.com+when:7d&hl=en-US&gl=US&ceid=US:en"},
+    {"category": "health", "lang": "en", "source": "Medical News Today", "type": "rss", "url": "https://news.google.com/rss/search?q=site:medicalnewstoday.com+when:7d&hl=en-US&gl=US&ceid=US:en"},
+    {"category": "health", "lang": "en", "source": "BBC Health", "type": "rss", "url": "https://feeds.bbci.co.uk/news/health/rss.xml"},
+    {"category": "health", "lang": "en", "source": "Health.com", "type": "rss", "url": "https://news.google.com/rss/search?q=site:health.com+when:7d&hl=en-US&gl=US&ceid=US:en"},
+    {"category": "health", "lang": "en", "source": "ScienceDaily Health", "type": "rss", "url": "https://www.sciencedaily.com/rss/health_medicine.xml"},
+    {"category": "health", "lang": "en", "source": "Mayo Clinic", "type": "rss", "url": "https://news.google.com/rss/search?q=site:mayoclinic.org+when:7d&hl=en-US&gl=US&ceid=US:en"},
+    {"category": "health", "lang": "en", "source": "Health MY (EN)", "type": "rss", "url": "https://news.google.com/rss/search?q=health+OR+KKM+Malaysia+when:7d&hl=en-MY&gl=MY&ceid=MY:en"},
+    {"category": "health", "lang": "ms", "source": "Kesihatan MY (BM)", "type": "rss", "url": "https://news.google.com/rss/search?q=kesihatan+OR+KKM+Malaysia+when:7d&hl=ms-MY&gl=MY&ceid=MY:ms"},
 ]
 
 _TAG_RE = re.compile(r"<[^>]+>")
@@ -431,6 +441,7 @@ def get_news(force_refresh: bool = False) -> dict[str, Any]:
             "global": [],
             "cyber": [],
             "tech": [],
+            "health": [],
         }
         seen: set[tuple[str, str]] = set()
         for item in collected:
@@ -441,7 +452,7 @@ def get_news(force_refresh: bool = False) -> dict[str, Any]:
             seen.add(key)
             grouped.setdefault(cat, []).append(item)
 
-        for cat in ("local", "global", "cyber", "tech"):
+        for cat in ("local", "global", "cyber", "tech", "health"):
             cat_items = grouped[cat]
             cat_items.sort(key=lambda x: x["published_ts"], reverse=True)
             grouped[cat] = cat_items[: (800 if cat == "local" else 300)]
@@ -455,8 +466,9 @@ def get_news(force_refresh: bool = False) -> dict[str, Any]:
             "global": "Global",
             "cyber": "Cybersecurity",
             "tech": "Technology",
+            "health": "Health",
         }
-        for src_cat in ("local", "global", "cyber", "tech"):
+        for src_cat in ("local", "global", "cyber", "tech", "health"):
             for it in grouped[src_cat]:
                 if (now_ts - it["published_ts"]) <= MAX_AGE_LATEST_48H:
                     tkey = it["title"].lower()[:70]
