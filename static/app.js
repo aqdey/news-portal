@@ -83,7 +83,11 @@ function markRead(url, cardEl) {
   state.readUrls.add(url);
   const arr = Array.from(state.readUrls).slice(-500);
   localStorage.setItem("news_read", JSON.stringify(arr));
-  cardEl.classList.add("is-read");
+  if (state.activeCat === "latest") {
+    renderActiveTab();
+  } else {
+    cardEl.classList.add("is-read");
+  }
 }
 
 function badgeClass(item) {
@@ -101,6 +105,9 @@ function escapeHtml(str) {
 
 function filterItems(items, q) {
   let out = items;
+  if (state.activeCat === "latest") {
+    out = out.filter((it) => !state.readUrls.has(it.url));
+  }
   if (state.lang !== "all") {
     out = out.filter((it) => (it.lang || "en") === state.lang);
   }
