@@ -184,7 +184,14 @@ function renderActiveTab() {
   }
 
   els.root.querySelectorAll(".news-card").forEach((card) => {
-    card.addEventListener("click", () => markRead(card.dataset.url, card));
+    const url = card.dataset.url;
+    card.addEventListener("click", () => markRead(url, card));
+    card.addEventListener("auxclick", (e) => {
+      if (e.button === 1) markRead(url, card);
+    });
+    card.addEventListener("contextmenu", () => {
+      setTimeout(() => markRead(url, card), 1200);
+    });
   });
 }
 
