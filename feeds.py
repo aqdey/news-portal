@@ -477,12 +477,12 @@ def get_news(force_refresh: bool = False) -> dict[str, Any]:
                         copy_it["parent_tab"] = tab_labels[src_cat]
                         latest_pool.append(copy_it)
         latest_pool.sort(key=lambda x: x["published_ts"], reverse=True)
-        # Keep at most 5 newest stories per source in Latest so busy feeds don't flood it
+        # Keep at most 20 newest stories per source in Latest
         per_source: dict[str, int] = {}
         capped_latest: list[dict[str, Any]] = []
         for it in latest_pool:
             src_key = it["source"]
-            if per_source.get(src_key, 0) >= 5:
+            if per_source.get(src_key, 0) >= 20:
                 continue
             per_source[src_key] = per_source.get(src_key, 0) + 1
             capped_latest.append(it)
