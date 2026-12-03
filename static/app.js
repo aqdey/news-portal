@@ -51,6 +51,7 @@ const els = {
   loading: document.getElementById("loadingState"),
   statusMeta: document.getElementById("statusMeta"),
   searchInput: document.getElementById("searchInput"),
+  markAllReadBtn: document.getElementById("markAllReadBtn"),
   refreshBtn: document.getElementById("refreshBtn"),
   themeBtn: document.getElementById("themeBtn"),
   langSwitch: document.getElementById("langSwitch"),
@@ -81,13 +82,25 @@ function toggleTheme() {
 
 function markRead(url, cardEl) {
   state.readUrls.add(url);
-  const arr = Array.from(state.readUrls).slice(-500);
+  const arr = Array.from(state.readUrls).slice(-2000);
   localStorage.setItem("news_read", JSON.stringify(arr));
   if (state.activeCat === "latest") {
     renderActiveTab();
   } else {
     cardEl.classList.add("is-read");
   }
+}
+
+function markAllRead() {
+  if (!state.data) return;
+  const sections = state.data.sections || {};
+  const q = state.query.trim().toLowerCase();
+  const items = filterItems(sections[state.activeCat] || [], q);
+  if (!items.length) return;
+  items.forEach((it) => state.readUrls.add(it.url));
+  const arr = Array.from(state.readUrls).slice(-2000);
+  localStorage.setItem("news_read", JSON.stringify(arr));
+  renderActiveTab();
 }
 
 function badgeClass(item) {
@@ -216,6 +229,7 @@ async function loadNews(forceRefresh = false) {
 initTheme();
 setActiveLangButton(state.lang);
 els.themeBtn.addEventListener("click", toggleTheme);
+els.markAllReadBtn.addEventListener("click", markAllRead);
 els.refreshBtn.addEventListener("click", () => loadNews(true));
 els.langSwitch.addEventListener("click", (e) => {
   const btn = e.target.closest(".lang-pill");
